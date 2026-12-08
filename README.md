@@ -4,7 +4,7 @@
 
 <img src="https://raw.githubusercontent.com/debashish-ghosal-books/.github/main/profile/covers/the-ai-native-em-field-manual.jpg" alt="Cover of The AI-Native Engineering Manager's Field Manual" width="200" align="right">
 
-Companion repository for the book by Debashish Ghosal. This repository is for the files a reader can put to work: templates, checklists, scripts, and configurations. The book's text isn't here.
+Companion repository for the book by Debashish Ghosal. This repository is for the files a reader can put to work: checklists, templates, question banks, and talking points, copied from the book's appendices. The chapters aren't here.
 
 ## About the Book
 
@@ -17,6 +17,15 @@ The AI-Native Engineering Manager's Field Manual is for engineering managers and
 - Amazon: [amazon.com/dp/B0HTYDWN6H](https://www.amazon.com/dp/B0HTYDWN6H)
 
 <br clear="right">
+
+## What's in This Repository
+
+| Folder | What it holds | From the book |
+|---|---|---|
+| [`checklists/`](checklists/) | The Monday morning audit, the definition of done and pre-merge checklist, and the guardrail rollout plan | Appendices A to C |
+| [`people/`](people/) | The hiring, onboarding, and reskilling toolkit, the calibration rubric, and the 1-on-1 question bank | Appendices D to F |
+| [`executives/`](executives/) | Talking points and answers for headcount, timelines, outcome reporting, and funding | Appendix G |
+| [`templates/`](templates/) | The team maturity assessment, the pilot charter, the incident postmortem, and the weekly operating review | Appendices H to K |
 
 ## About the Author
 
