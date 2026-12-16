@@ -83,7 +83,7 @@ Focus: the four shifts (Baseline 0.3), review bottlenecks, team calibration, and
 Focus: whether the manager has changed their own operating model.
 
 - "Which old habit from Baseline 0.3 do you still fall back on?"
-- "What part of your week still rewards activity instead of judgment?"
+- "Which meetings or metrics in your week still reward looking busy?"
 - "Which team norm needs to change before tool usage grows any further?"
 - "Where is your team on the maturity map, and what's the next habit to change?"
 

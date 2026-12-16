@@ -12,8 +12,8 @@ Use this for any incident or near miss that involved AI-assisted code, an agent 
 
 1. **What happened.** A plain timeline, from the first signal to recovery. Draft it from alerts, deploy logs, and chat, then check it by hand. Note the time from the first alert to the first verified hypothesis.
 2. **Customer or system impact.** Who was affected, for how long, and how badly.
-3. **What changed.** The pull requests, deploys, config changes, or agent runs in the window before the incident.
-4. **Where the failure was.** Classify it before debugging further: deploy or config, dependency or integration, data, capacity or environment, product code, or the AI layer (a tool, an agent, a context file, or untrusted content with instructions hidden in it).
+3. **What changed.** The pull requests, deploys, configuration changes, or agent runs in the window before the incident.
+4. **Where the failure was.** Classify it before debugging further: deployment or configuration, dependency or integration, data, capacity or environment, product code, or the AI layer (a tool, an agent, a context file, or untrusted content with instructions hidden in it).
 5. **What the evidence shows.** Logs, traces, CI runs, and tool-call records. Quote them, and treat the tool's own account as a claim to verify.
 6. **What the author and reviewer believed at the time.** What did they think the change did, and what did they check?
 7. **What context or instructions the tool had.** The model and its version, the tool's permissions, the ticket, the context and rule files it loaded, the prompt, any untrusted content it read, and anything stale or missing.
@@ -37,4 +37,4 @@ Use this for any incident or near miss that involved AI-assisted code, an agent 
 - [ ] If an unattended run was involved, its controls are rechecked against Appendix C, Part 3.
 - [ ] The alert's runbook entry is written or fixed (Play 4.1).
 
-> **Sample runbook entry** (replace the bracketed values). Alert: checkout errors above [threshold] for [N] minutes. Read-only checks: recent deploys and flag changes, checkout error logs, the payment provider's status page. Blast radius: card payments fail; browsing works. Mitigation, approved by a person: turn off the new checkout flag, or roll back.
+> **Sample runbook entry** (replace the bracketed values). Alert: checkout errors above [threshold] for [N] minutes. Read-only checks: recent deploys and flag changes, checkout error logs, the payment provider's status page. Blast radius: card payments fail, but browsing works. Mitigation, approved by a person: turn off the new checkout flag, or roll back.

@@ -12,7 +12,7 @@ Use this when you add automated gates, reference examples, and repository contex
 
 ## Part 1: Minimum Guardrails
 
-**Approval layer: tools, models, and data** (Stage 0; the Senior EM owns it with Security)
+**Approval layer: tools, models, and data** (Stage 0. The Senior EM owns it with Security.)
 
 - [ ] The approved tools and models are listed on one page. Each entry gives the tool, account type, model versions, allowed data classes (see the sample boundary in Chapter 6), allowed actions (read, write, or execute), owner, and review date.
 - [ ] A written data boundary says which code, customer data, and secrets may go to which tools. Fill in the three tiers on one page (Chapter 6):
@@ -28,11 +28,11 @@ Use this when you add automated gates, reference examples, and repository contex
 > **A sample review**, for a coding assistant on a company account. Replace it with your vendor's answers. Code and prompts are processed in [region]. Prompts are kept [30] days for abuse monitoring and never used for training. It reads and writes in the repository and runs tests, and it can't install packages or reach the network. Credentials live in the secrets manager. Admins can audit use and turn it off. Owner: [Senior EM]. Review: [date].
 
 - [ ] Secrets live in a secrets manager, and agents run without production credentials. Exclusion rules keep environment files and customer logs out of assistant context, as an extra layer only (Play 6.1). Line EM.
-- [ ] Where the org runs a model gateway, model and connector traffic goes through it with short-lived tokens, not personal keys in local configs (Plays 6.8, 6.16). Security and Platform.
+- [ ] Where the org runs a model gateway, model and connector traffic goes through it with short-lived tokens, not personal keys in local configuration files (Plays 6.8, 6.16). Security and Platform.
 
 **Repository basics** (Stage 1. The Line EM owns these.)
 
-- [ ] The main branch is protected. Nobody pushes to it directly.
+- [ ] The main branch is protected against direct pushes.
 - [ ] CI is required before merge.
 - [ ] Unit, integration, or contract checks run, as appropriate for the service.
 - [ ] Dependency scanning runs in CI. Secret scanning runs in CI and as push protection, with a pre-commit hook as an early warning, and any secret it finds is rotated.
@@ -50,7 +50,7 @@ Add these as the team's workflow starts to change (Stage 2).
 - [ ] Someone has broken each gate on purpose once and watched it go red, and a known-bad input runs against it on a schedule.
 - [ ] A test run that executes zero tests fails the build.
 - [ ] Every red check has an owner and an explanation within a week, or it is fixed, quarantined with a date, or removed. Every merge past a red check is logged.
-- [ ] Every must-hold rule, such as no secrets or approved dependencies only, is enforced by a required CI check or branch protection, never by a context file or local hook alone, and is on the enforcement map (Play 5.8):
+- [ ] Every must-hold rule, such as no secrets or approved dependencies only, is enforced by a required CI check or branch protection, never by a context file or local hook alone. Each one is on the enforcement map (Play 5.8):
 
 | Rule | Where it's enforced | Who builds it | Who owns it |
 |---|---|---|---|
@@ -78,19 +78,19 @@ Add these at Stage 3, and at any stage before an agent first gets write access, 
 
 **AI review setup**
 
-- [ ] An AI reviewer runs in a separate session from the author. It sees the requirements, the diff, and the tests, never the author's reasoning or an earlier verdict (Play 5.10).
+- [ ] An AI reviewer runs in a separate session from the author. It gets the requirements, the diff, and the tests, never the author's reasoning or an earlier verdict (Play 5.10).
 
 **Before an agent gets write access or runs unattended**
 
 - [ ] It runs in its own environment with its own credentials and the least access it needs.
 - [ ] Every tool call and action is logged, so a person can review it later.
 - [ ] Someone can stop a run mid-action, and a drill has tested it.
-- [ ] Each action can be rolled back or its damage contained. Actions with no clean undo, like a charge or a sent email, need human approval.
-- [ ] Every unattended run has limits on retries, time, and spend.
+- [ ] Each action can be rolled back or its damage contained. Actions with no clean undo, such as a charge or a sent email, need human approval.
+- [ ] Every unattended run has limits on retries, run time, and cost.
 - [ ] A named person gets paged for it.
 - [ ] Does it combine access to private data, exposure to untrusted content, and a way to send data out (Simon Willison's lethal trifecta)? If yes, remove one of the three.
 - [ ] Each AI tool and agent has a dashboard of latency, cost, error rate, and success rate (share of runs whose output merged without rework).
-- [ ] A written, tested fallback lets the team triage an incident and ship a hotfix with the assistant down.
+- [ ] A written, tested fallback lets the team triage an incident and deploy a hotfix with the assistant down.
 - [ ] When a service's error budget is gone, unattended agent runs that open pull requests on it stop until the budget recovers (Play 4.14).
 - [ ] Pin model versions where the vendor allows it, and otherwise track the vendor's change notices. Put retirement dates on the release calendar, and rerun the team's evals before any version switch (Play 9.7).
 
@@ -102,7 +102,7 @@ Adjust the owner names to your org, then publish the table.
 |---|---|---|
 | Repository rules and review policy | Tech lead or Line EM | Senior engineers |
 | CI checks and enforcement | Platform or the owning team | Line EM |
-| Data and model policy | Senior EM with Security | Platform; Privacy or Legal for regulated data |
+| Data and model policy | Senior EM with Security | Platform, plus Privacy or Legal for regulated data |
 | Generated code and vendor terms | Legal | Senior EM, Procurement |
 | Tool purchase | Procurement | Security |
 | Unattended-run controls | Platform and Security | Senior EM |

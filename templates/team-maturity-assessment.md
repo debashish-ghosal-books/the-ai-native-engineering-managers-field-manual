@@ -23,7 +23,7 @@ Use this in your first week to place your team before you change anything, and a
 | Approved tool boundaries | Approved list, one-page boundary |
 | Context quality | Context file owners and update dates |
 | Review quality and queue health | A month of queue age and pull request sizes |
-| Verification depth | CI config, when each gate last failed on purpose |
+| Verification depth | CI configuration, when each gate last failed on purpose |
 | Release readiness discipline | Last three demos and their gap lists |
 | Incident learning | Last three postmortems and their new checks |
 | Role expectations and calibration | Rubric and the last calibration cases |
@@ -41,10 +41,10 @@ Your stage is your lowest single score minus one. The Quick Self-Assessment in t
 | 3 | **2. Workflow-assisted** | Habits are changing, unevenly. Standardize the minimum guardrails and role expectations. |
 | 4 in every area | **3. AI-native** | The operating model has changed. Keep the human decision at each gate (Play 2.9). |
 
-A team that averages 3.1 but scores 1 on approved tool boundaries is at Stage 0 until the boundary exists. The weakest area is also the first thing to fix. Track the average of the nine scores across assessments too: it shows progress inside a stage before the stage moves.
+A team that averages 3.1 but scores 1 on approved tool boundaries is at Stage 0 until the boundary exists. The weakest area is also the first thing to fix. Track the average of the nine scores across assessments too, because it shows progress inside a stage before the stage moves.
 
 These cut points are a rough guide for starting the conversation, and no study backs them. Record your scores, and compare them with your own scores at day 90 rather than with other teams.
 
-## Close With One Question
+## Pick the Next Habit to Change
 
-Which operating habit will you change next? Write it down, name an owner, and check it in four weeks.
+Write down the operating habit you'll change next, name an owner, and check it in four weeks.

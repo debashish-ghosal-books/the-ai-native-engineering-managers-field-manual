@@ -10,7 +10,7 @@ Put the author note and the author checklist in your pull request template, and 
 
 - [ ] Which files change, and which must not.
 - [ ] What it assumes about code it hasn't read.
-- [ ] Whether data, schemas, public APIs, or config move.
+- [ ] Whether data, schemas, public APIs, or configuration move.
 - [ ] Which command proves it works.
 - [ ] How to undo it.
 
@@ -32,12 +32,12 @@ Put the author note and the author checklist in your pull request template, and 
 
 **Author checklist, before asking for review**
 
-- [ ] **Problem fit and scope.** The change matches the problem statement, acceptance criteria, and non-goals. It's one logical change, a behavior change or a refactor, with no unasked cleanups, renames, or reformatting. Any behavior beyond the acceptance criteria needs sign-off. I split a change with a size flag, or run a 10-minute walkthrough before review. Mechanical changes with no behavior change, such as a framework upgrade, can exceed the ceiling in their own pull request (Play 3.7).
-- [ ] **Understanding and context.** I can explain every changed module, dependency, and trade-off without a generated summary, and I removed helpers and abstractions no current requirement needs. I recorded a changed interface, invariant, or workflow in the README or the assistant rule file, or in a new ADR, in this pull request, and deleted scratch and milestone plan files.
+- [ ] **Problem fit and scope.** The change matches the problem statement, acceptance criteria, and non-goals. It's one logical change, a behavior change or a refactor, with no unasked cleanups such as renames or reformatting. Any behavior beyond the acceptance criteria needs sign-off. I split a change with a size flag, or run a 10-minute walkthrough before review. Mechanical changes with no behavior change, such as a framework upgrade, can exceed the ceiling in their own pull request (Play 3.7).
+- [ ] **Understanding and context.** I can explain every changed module, dependency, and trade-off without a generated summary, and I removed helpers and abstractions no current requirement needs. I recorded any changed interface, invariant, or workflow in this pull request. It's in the README or the assistant rule file, or in a new ADR. I also deleted scratch and milestone plan files.
 - [ ] **Edge cases and failure modes.** I tested invalid inputs, timeouts, retried and concurrent requests, permission boundaries, and empty or null states. I wrote the failure-path tests from the spec, in a separate session or by another person, and a test fails if the new behavior breaks.
-- [ ] **Generated-code traps.** No calls to APIs that don't exist or are deprecated, no exceptions caught by broad catch blocks, auth and tenant checks hold on error and edge paths, and no test mocks out the thing it tests. Every new dependency exists and is the exact package I meant (Play 6.10).
+- [ ] **Generated-code traps.** No calls to APIs that don't exist or are deprecated, no exceptions swallowed by broad catch blocks, and no test that mocks out the thing it tests. Auth and tenant checks hold on error and edge paths. Every new dependency exists and is the exact package I meant (Play 6.10).
 - [ ] **Ready to run.** A new code path has alerts for the failures that matter, a reviewed dashboard, a runbook entry (symptom, read-only diagnostics, blast radius, mitigation), and a flag or a written rollback (Play 4.1). A partial slice merges behind a flag and links its readiness gap list, and the product owner has seen it. A prototype doesn't merge (Play 2.1).
-- [ ] **Migrations** (when the change has them). Schema and data changes use expand-and-contract, each step works with the app version now deployed, and destructive steps such as dropping a column ship alone after a soak period. I tested locks on production-sized data, and a down-migration exists wherever the step can be reversed.
+- [ ] **Migrations** (when the change has them). Schema and data changes use expand-and-contract, each step works with the app version now deployed, and destructive steps such as dropping a column go out in their own release after a soak period. I tested locks on production-sized data, and a down-migration exists wherever the step can be reversed.
 
 **Before merging to a protected branch** (the reviewer)
 
@@ -47,7 +47,7 @@ Put the author note and the author checklist in your pull request template, and 
 
 ## Readiness Gap List
 
-Bring it to every demo, and keep it on the ticket of any partial slice (Plays 3.3 and 9.1). Fill in one row for each item that stands between the demo and customer-ready software.
+Bring it to every demo, and keep it on the ticket of any partial slice (Plays 3.3 and 9.1). Add one row for each item that stands between the demo and customer-ready software.
 
 | Item | Why it blocks customers | Owner | Estimate | Can it wait? |
 |---|---|---|---|---|

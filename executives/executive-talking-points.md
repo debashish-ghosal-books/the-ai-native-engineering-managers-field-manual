@@ -12,7 +12,7 @@ Numbers in brackets are placeholders. Replace them with your own measured figure
 
 - In *The Mythical Man-Month* (1975), Fred Brooks's rule of thumb gave coding about one-sixth of a project's schedule, with the rest for planning and testing. Faster drafting shrinks that slice and leaves architecture, cross-team integration, security validation, and customer understanding as they were.
 - Set each request against work the existing squads took on without new hires, such as maintenance growth, with the measured change and the date it started.
-- Tie every role to a bottleneck or a new bet: the revenue-blocking reliability gap, compliance deadline, or new product line the role covers.
+- Tie every role to a bottleneck or a new bet, such as the reliability gap blocking revenue or the new product line the role staffs.
 
 **Questions and answers**
 
@@ -36,7 +36,7 @@ Numbers in brackets are placeholders. Replace them with your own measured figure
 
 - **"We saw a working prototype on Tuesday. Why does launch take three more weeks?"**
 
-  > "The prototype shows the flow hangs together. Before real customer traffic and sensitive data go through it, we need authorization checks, retries, monitoring, and edge-case tests. We can ship a tight first version in [N] weeks, based on how long our last three launches of this size took, if the non-essential cases move to the next release."
+  > "The prototype shows the flow hangs together. Before real customer traffic and sensitive data go through it, we need authorization checks, retries, monitoring, and edge-case tests. We can ship a tight first version in [N] weeks, based on how long our last three launches of this size took, if the nonessential cases move to the next release."
 
 - **"Why didn't faster code generation halve the timeline?"**
 
@@ -46,14 +46,14 @@ Numbers in brackets are placeholders. Replace them with your own measured figure
 
 **Talking points**
 
-- Suggestion acceptance rates and line counts rise even when nothing of value shipped, so don't lead with code volume or seat usage. If leadership wants adoption numbers, show them below the scorecard as operational data.
+- Suggestion acceptance rates and line counts rise even when nothing of value reached customers, so don't lead with code volume or seat usage. If leadership wants adoption numbers, show them below the scorecard as operational data.
 - Report the Outcome and Flow Scorecard (Play 9.5) on one page, in the same layout every month, including the bad months.
 
 | Measure | Definition and data source | Baseline | This period | Owner |
 |------------|------------------------------|-------|-------|------|
 | End-to-end lead time | Accepted problem statement to the customer signal named in the spec, as the median and 85th percentile by work type (Appendix L). DORA's lead time for changes covers only commit to production, and DORA benchmarks use that shorter span. Compare this one with your own baseline. Source: [tracker] | [X days] | [Y days] | [Name] |
 | Change failure rate and recovery time | Share of deploys that cause a regression, rollback, or customer-facing incident, and the median time to restore service after one of those failures, leaving out outages no deploy caused. Show rework rate (Appendix L) beside it. Source: [deploy log, incident tracker] | [X percent, Y hours] | [ ] | [Name] |
-| Roadmap predictability | Share of committed deliverables shipped on the date promised. Source: [roadmap] | [ ] | [ ] | [Name] |
+| Roadmap predictability | Share of committed deliverables released on the date promised. Source: [roadmap] | [ ] | [ ] | [Name] |
 | Structural leverage | One unit, such as [legacy modules retired, toil hours removed a month, or CI minutes per run], used for the whole quarter so you can show a trend. Source: [ ] | [ ] | [ ] | [Name] |
 
 Below the table, add two short blocks. "What changed this period" lists staffing, work mix, incidents, or tool changes that could explain a move. "Usage" lists seats, active users, and pilots running. Use it only to find who's blocked, never as a target.
@@ -62,7 +62,7 @@ Below the table, add two short blocks. "What changed this period" lists staffing
 
 - **"What percentage of our code is AI-generated, and what's the return?"**
 
-  > "[N] percent of engineers used the tools last week, which shows who's blocked. The share of generated code doesn't show value and can hide rework, so the return shows up in lead time and defects. For [work type], median end-to-end lead time went from [X] to [Y] days against the same quarter last year, and the 85th percentile from [A] to [B]. Escaped defects went from [C] to [D] a month, and change failure rate [held at / moved to] [Z] percent. Over the same period, [staffing or the work mix] changed, and I'll show you how much of the move that explains."
+  > "[N] percent of engineers used the tools last week, which shows who's blocked. The share of generated code doesn't show value and can hide rework. I measure the return in lead time and defects. For [work type], median end-to-end lead time went from [X] to [Y] days against the same quarter last year, and the 85th percentile from [A] to [B]. Escaped defects went from [C] to [D] a month, and change failure rate [held at / moved to] [Z] percent. Over the same period, [staffing or the work mix] changed, and I'll show you how much of the move that explains."
 
   Without a year of baseline, compare with a squad outside the pilot, and say so.
 
@@ -83,7 +83,7 @@ Below the table, add two short blocks. "What changed this period" lists staffing
 
 - **"Why did AI costs go up this quarter?"**
 
-  > "Here's cost per completed task against the old process, broken down by team and by workflow, with retries shown separately. The rise comes from [cause: more usage, agent retries, idle seats, a price change, or running both systems in parallel]. Spend is capped at [cap]. If cost per completed task is still above the old process by [date], we stop or change the workflow."
+  > "Here's cost per completed task against the old process, broken down by team and by workflow, with retries shown separately. The rise comes from [cause: more usage, agent retries, idle seats, a price change, or running both systems in parallel]. Cost is capped at [cap]. If cost per completed task is still above the old process by [date], we stop or change the workflow."
 
 - **"Can we extend the pilot another quarter?"**
 
