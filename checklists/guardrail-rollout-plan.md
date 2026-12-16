@@ -67,6 +67,18 @@ Add these as the team's workflow starts to change (Stage 2).
 - [ ] A written policy says where AI tools may read, write, or execute in this repository.
 - [ ] Observability examples (structured logs, correlation IDs, standard metric names, redaction of secrets and personal data) sit in the context file and the service templates (Play 4.13).
 
+> **A sample rule file** for the coding assistant on a payments service, kept in AGENTS.md or whichever file your tool reads. Replace it with your own. Owner: [tech lead]. Last reviewed: [date].
+>
+> - New handlers follow payments/charges. Don't copy legacy/billing, which is deprecated.
+> - Name handlers verb first, such as CreateRefund.
+> - Change only the lines the ticket needs, with no renames or reformatting elsewhere.
+> - Log through the structured logger with a correlation ID, as payments/charges does.
+> - Don't edit tests, lint settings, or CI configuration to make a check pass. Stop and say which check fails.
+> - Run make test-payments before you report done. The report shows the command, the test count, and the exit code.
+> - Delete plan and scratch files before you open the pull request.
+>
+> It has no rule on secrets or dependencies, because CI enforces those (Play 5.8).
+
 **Legacy and refactoring**
 
 - [ ] Characterization tests pin current behavior before any AI-assisted refactor of legacy code.

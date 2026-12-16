@@ -41,7 +41,7 @@ Your stage is your lowest single score minus one. The Quick Self-Assessment in t
 | 3 | **2. Workflow-assisted** | Habits are changing, unevenly. Standardize the minimum guardrails and role expectations. |
 | 4 in every area | **3. AI-native** | The operating model has changed. Keep the human decision at each gate (Play 2.9). |
 
-A team that averages 3.1 but scores 1 on approved tool boundaries is at Stage 0 until the boundary exists. The weakest area is also the first thing to fix. Track the average of the nine scores across assessments too, because it shows progress inside a stage before the stage moves.
+A team that averages 3.1 but scores 1 on approved tool boundaries is at Stage 0 until the boundary exists. Fix the area with the lowest score first, even when the table suggests a different start. Track the average too, because it moves before the stage does.
 
 These cut points are a rough guide for starting the conversation, and no study backs them. Record your scores, and compare them with your own scores at day 90 rather than with other teams.
 
